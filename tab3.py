@@ -8,6 +8,7 @@ def render_tab(df):
     df_dayname['day_name'] = df_dayname['tran_date'].dt.day_name()
 
     grouped = (df_dayname[df_dayname['total_amt'] > 0].pivot_table(index='day_name', columns='Store_type', values='total_amt', aggfunc='sum').round(2))
+    grouped = grouped.reindex(day_order)
 
     data_bar = []
     for col in grouped.columns:
